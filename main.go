@@ -15,11 +15,11 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/end2endzone/go-console-ui-poc/internal/tui/components/titledborderedpanels"
-	"github.com/end2endzone/go-console-ui-poc/internal/tui/components/titledborderedpanels/textpanel"
-	"github.com/end2endzone/go-console-ui-poc/internal/tui/components/titledborderedpanels/textpanelwithscrollbar"
-	"github.com/end2endzone/go-console-ui-poc/internal/tui/layout"
-	"github.com/end2endzone/go-console-ui-poc/internal/tui/navigation"
+	"github.com/end2endzone/go-tui-helper/internal/tui/components/titledborderedpanels"
+	"github.com/end2endzone/go-tui-helper/internal/tui/components/titledborderedpanels/textpanel"
+	"github.com/end2endzone/go-tui-helper/internal/tui/components/titledborderedpanels/textpanelwithscrollbar"
+	"github.com/end2endzone/go-tui-helper/internal/tui/layout"
+	"github.com/end2endzone/go-tui-helper/internal/tui/navigation"
 )
 
 type Book struct {

@@ -1,4 +1,4 @@
-module github.com/end2endzone/go-console-ui-poc
+module github.com/end2endzone/go-tui-helper
 
 go 1.26.5
 

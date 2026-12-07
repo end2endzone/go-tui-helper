@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/end2endzone/go-console-ui-poc/internal/tui"
-	"github.com/end2endzone/go-console-ui-poc/internal/tui/lipglossutil"
+	"github.com/end2endzone/go-tui-helper/internal/tui"
+	"github.com/end2endzone/go-tui-helper/internal/tui/lipglossutil"
 	"github.com/stretchr/testify/require"
 )
 

@@ -4,8 +4,8 @@ import (
 	"testing"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/end2endzone/go-console-ui-poc/internal/tui/components/titledborderedpanels/textpanel"
-	"github.com/end2endzone/go-console-ui-poc/internal/tui/lipglossutil"
+	"github.com/end2endzone/go-tui-helper/internal/tui/components/titledborderedpanels/textpanel"
+	"github.com/end2endzone/go-tui-helper/internal/tui/lipglossutil"
 	"github.com/stretchr/testify/require"
 )
 
