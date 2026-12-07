@@ -37,3 +37,16 @@ func GetRenderedTextMaximumWidth(text string) int {
 	lines := strings.Split(text, "\n")
 	return GetLipglossWidthFromLines(lines)
 }
+
+func GetLongestLineInMultilineText(text string) (int, string) {
+	lines := strings.Split(text, "\n")
+	lenght := -1
+	line := ""
+	for _, tmp := range lines {
+		if len([]rune(tmp)) > lenght {
+			lenght = len([]rune(tmp))
+			line = tmp
+		}
+	}
+	return lenght, line
+}
