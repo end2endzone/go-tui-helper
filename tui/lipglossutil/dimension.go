@@ -1,6 +1,10 @@
 package lipglossutil
 
-import "github.com/charmbracelet/lipgloss"
+import (
+	"strings"
+
+	"github.com/charmbracelet/lipgloss"
+)
 
 func GetExpectedOutputBlockWidth(output []string) int {
 	totalWidth := -1
@@ -27,4 +31,9 @@ func GetLipglossWidthFromLines(lines []string) int {
 func GetLipglossHeightFromLines(lines []string) int {
 	height := len(lines)
 	return height
+}
+
+func GetRenderedTextMaximumWidth(text string) int {
+	lines := strings.Split(text, "\n")
+	return GetLipglossWidthFromLines(lines)
 }

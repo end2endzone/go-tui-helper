@@ -15,11 +15,12 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/end2endzone/go-tui-helper/tui/colors"
+	"github.com/end2endzone/go-tui-helper/tui/components"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanel"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanelwithscrollbar"
 	"github.com/end2endzone/go-tui-helper/tui/layout"
+	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 	"github.com/end2endzone/go-tui-helper/tui/navigation"
 )
 
@@ -52,58 +53,8 @@ const (
 	SummaryPanelName string = "SummaryPanel"
 )
 
-type PanelStyles struct {
-	TitleStyle       lipgloss.Style
-	BorderStyle      lipgloss.Style
-	BooksTableStyles table.Styles
-}
-
-type Theme struct {
-	FocusedPanel   PanelStyles
-	UnfocusedPanel PanelStyles
-}
-
-func NewTheme() Theme {
-	theme := Theme{
-		FocusedPanel: PanelStyles{
-			BorderStyle:      lipgloss.NewStyle().Padding(0, 1).Border(lipgloss.RoundedBorder()).BorderForeground(lipgloss.Color("63")),
-			TitleStyle:       lipgloss.NewStyle().Padding(0, 1).Background(lipgloss.Color("63")).Bold(true),
-			BooksTableStyles: table.DefaultStyles(),
-		},
-		UnfocusedPanel: PanelStyles{
-			BorderStyle:      lipgloss.NewStyle().Padding(0, 1).Border(lipgloss.RoundedBorder()).BorderForeground(lipgloss.Color("240")),
-			TitleStyle:       lipgloss.NewStyle().Padding(0, 1).Foreground(lipgloss.Color("205")),
-			BooksTableStyles: table.DefaultStyles(),
-		},
-	}
-
-	// Set table.Styles for focused tables
-	{
-		tmp := table.DefaultStyles()
-		tmp.Header = tmp.Header.
-			BorderStyle(lipgloss.NormalBorder()).
-			BorderForeground(lipgloss.Color("240")).
-			BorderBottom(true).
-			Bold(true)
-		tmp.Selected = tmp.Selected.
-			Foreground(theme.FocusedPanel.TitleStyle.GetForeground()). // use same colors as the border
-			Background(theme.FocusedPanel.TitleStyle.GetBackground()). // use same colors as the border
-			Bold(true)
-		theme.FocusedPanel.BooksTableStyles = tmp
-	}
-
-	// Set table.Styles for unfocused tables
-	// Basicaly, remove background colors when unselected.
-	theme.UnfocusedPanel.BooksTableStyles.Header = theme.FocusedPanel.BooksTableStyles.Header
-	theme.UnfocusedPanel.BooksTableStyles.Selected = theme.FocusedPanel.BooksTableStyles.Selected.
-		Foreground(colors.BrightBlue).
-		UnsetBackground()
-
-	return theme
-}
-
 type model struct {
-	theme         Theme
+	theme         components.Theme
 	books         []Book
 	filteredBooks []*Book
 	navigation    navigation.Model
@@ -158,61 +109,6 @@ func ReadBooksFromFile(filePath string) ([]Book, error) {
 	return books, nil
 }
 
-func getTableColumnsWidth(t *table.Model) int {
-	width := 0
-	columns := t.Columns()
-	for _, c := range columns {
-		width += 1 + c.Width + 1 // each column is padded with 1 space. In other words, a 25 characters wide columns is 27 characters long.
-	}
-	return width
-}
-
-func getRenderedTextMaximumWidth(text string) int {
-	maxLen := -1
-
-	lines := strings.Split(text, "\n")
-	for _, line := range lines {
-		if len(line) > maxLen {
-			maxLen = len(line)
-		}
-	}
-
-	return maxLen
-}
-
-func setRenderedTextLineValue(text *string, linenumber int, value string) {
-	lines := strings.Split(*text, "\n")
-
-	// Assert linenumber
-	if linenumber >= len(lines) {
-		err := fmt.Errorf("failed to set line %d to value %s in a text string that is only %d lines", linenumber, value, len(lines))
-		panic(err)
-	}
-
-	lines[linenumber] = value
-
-	*text = strings.Join(lines, "\n")
-}
-
-// ShrinkTableLastColumn removes the last column of the given table.
-// The function can be used to auto-shrink a table (hide non-important columns) to match a targetted width.
-// This allows a tables to be "responsive" and react dynamically based on available screen width.
-func ShrinkTableLastColumn(t *table.Model) {
-	// First remove the last column in rows.
-	// Without this, there is an index out of range runtime error.
-	rows := t.Rows()
-	for i := range rows {
-		// remove 1 column in the row
-		rows[i] = rows[i][:len(rows[i])-1]
-	}
-	t.SetRows(rows)
-
-	// Then remove the actual last column
-	columns := t.Columns()
-	columns = columns[:len(columns)-1]
-	t.SetColumns(columns)
-}
-
 // FindBookIndex finds the given book in the given list of books
 // Returns the index where the book is found
 // Returns -1 if the book is not found
@@ -224,32 +120,6 @@ func FindBookIndex(query *Book, books []*Book) int {
 		}
 	}
 	return -1
-}
-
-func TruncatValueAsPerTableColumn(value string, table table.Model, columnIdx int) string {
-	columns := table.Columns()
-
-	// Assert columnIdx not out of range
-	if columnIdx < 0 || columnIdx >= len(columns) {
-		err := fmt.Errorf("invalid column index %d on a table with %d columns", columnIdx, len(columns))
-		panic(err)
-	}
-
-	column := columns[columnIdx]
-
-	width := column.Width
-	substring := value[0:min(len(value), width)]
-
-	// It is truncated? For example "Harry Potter and the Phi…"
-	if len(substring) == width {
-		// Potentially truncated.
-		if len(value) > len(substring) {
-			// Yes it is
-			substring = value[0:width-1] + "…"
-		}
-	}
-
-	return substring
 }
 
 func hasBookChanged(before *Book, after *Book) bool {
@@ -305,7 +175,7 @@ func initialModel() model {
 	searchText.Width = 40
 
 	m := model{
-		theme:      NewTheme(),
+		theme:      components.NewTheme(),
 		books:      books,
 		table:      t,
 		searchText: searchText,
@@ -317,7 +187,7 @@ func initialModel() model {
 
 	// Now that Books table is filled, we know how wide it is.
 	// Set left panels width based on this.
-	tableWidth := getTableColumnsWidth(&m.table)
+	tableWidth := lipglossutil.GetTableColumnsWidth(&m.table)
 	tableWidth += 4 // +2 for padding (1 on each side), +2 borders
 	m.layoutTree.Find(LeftColumnName).Policy.Fixed = tableWidth
 
@@ -503,7 +373,7 @@ func (m *model) onFilterChanged() {
 			m.table.SetCursor(index)
 
 			// Fix a specific bug:
-			truncatedTitle := TruncatValueAsPerTableColumn(previousBookPtr.Title, m.table, 0)
+			truncatedTitle := lipglossutil.TruncatValueAsPerTableColumn(previousBookPtr.Title, m.table, 0)
 			content := m.table.View()
 			if !strings.Contains(content, truncatedTitle) {
 				// This is a bug where even if we forced the SetCursor() to properly select our value,
