@@ -1,4 +1,4 @@
-package components
+package theme
 
 import (
 	"github.com/charmbracelet/bubbles/table"

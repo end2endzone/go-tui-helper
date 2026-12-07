@@ -15,13 +15,13 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/end2endzone/go-tui-helper/tui/components"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanel"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanelwithscrollbar"
 	"github.com/end2endzone/go-tui-helper/tui/layout"
 	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 	"github.com/end2endzone/go-tui-helper/tui/navigation"
+	"github.com/end2endzone/go-tui-helper/tui/theme"
 )
 
 type Book struct {
@@ -54,7 +54,7 @@ const (
 )
 
 type model struct {
-	theme         components.Theme
+	theme         theme.Theme
 	books         []Book
 	filteredBooks []*Book
 	navigation    navigation.Model
@@ -175,7 +175,7 @@ func initialModel() model {
 	searchText.Width = 40
 
 	m := model{
-		theme:      components.NewTheme(),
+		theme:      theme.NewTheme(),
 		books:      books,
 		table:      t,
 		searchText: searchText,
