@@ -1,4 +1,4 @@
-package tui_test
+package titled_box_test
 
 import (
 	"fmt"

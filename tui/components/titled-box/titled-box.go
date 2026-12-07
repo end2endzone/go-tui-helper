@@ -1,4 +1,4 @@
-package tui
+package titled_box
 
 import (
 	"strings"
