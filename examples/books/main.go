@@ -15,6 +15,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
+	"github.com/end2endzone/go-tui-helper/tui/colors"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanel"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanelwithscrollbar"
@@ -95,7 +96,7 @@ func NewTheme() Theme {
 	// Basicaly, remove background colors when unselected.
 	theme.UnfocusedPanel.BooksTableStyles.Header = theme.FocusedPanel.BooksTableStyles.Header
 	theme.UnfocusedPanel.BooksTableStyles.Selected = theme.FocusedPanel.BooksTableStyles.Selected.
-		Foreground(BrightBlue).
+		Foreground(colors.BrightBlue).
 		UnsetBackground()
 
 	return theme
