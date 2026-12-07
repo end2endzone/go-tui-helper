@@ -6,7 +6,7 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/end2endzone/go-tui-helper/internal/tui/lipglossutil"
+	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 	"github.com/stretchr/testify/require"
 )
 

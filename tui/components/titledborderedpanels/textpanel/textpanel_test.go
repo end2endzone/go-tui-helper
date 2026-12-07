@@ -1,28 +1,23 @@
-package textpanelwithscrollbar_test
+package textpanel_test
 
 import (
 	"testing"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/end2endzone/go-tui-helper/internal/tui/components/titledborderedpanels/textpanelwithscrollbar"
-	"github.com/end2endzone/go-tui-helper/internal/tui/lipglossutil"
+	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanel"
+	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 	"github.com/stretchr/testify/require"
 )
 
 var loremIpsumDescription = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 
 func TestTextPanel(t *testing.T) {
-	t.Run("Test width and height, default title, custom scrollbar symbols", func(t *testing.T) {
-		m := textpanelwithscrollbar.New()
+	t.Run("Test width/height, default title", func(t *testing.T) {
+		m := textpanel.New()
 
 		m.Title = "mytitle"
 		m.TitleStyle = lipgloss.NewStyle().Bold(true)
 		m.PanelStyle = lipgloss.NewStyle().Border(lipgloss.DoubleBorder())
-
-		m.ScrollBar.ThumbSymbol = "▒▒▒"
-		m.ScrollBar.TrackSymbol = " ┊ "
-		//m.ScrollBar.ThumbStyle = lipgloss.NewStyle().Padding(0, 2)
-		//m.ScrollBar.TrackStyle = lipgloss.NewStyle().Padding(0, 2)
 
 		m.SetSize(40, 10)
 		m.SetContent(loremIpsumDescription)
@@ -36,14 +31,14 @@ func TestTextPanel(t *testing.T) {
 
 		expectedOutput := []string{
 			"╔══mytitle═════════════════════════════╗",
-			"║Lorem ipsum dolor sit amet,        ▒▒▒║",
-			"║consectetur adipiscing elit, sed    ┊ ║",
-			"║do eiusmod tempor incididunt ut     ┊ ║",
-			"║labore et dolore magna aliqua. Ut   ┊ ║",
-			"║enim ad minim veniam, quis nostrud  ┊ ║",
-			"║exercitation ullamco laboris nisi   ┊ ║",
-			"║ut aliquip ex ea commodo            ┊ ║",
-			"║consequat. Duis aute irure dolor    ┊ ║",
+			"║Lorem ipsum dolor sit amet,           ║",
+			"║consectetur adipiscing elit, sed do   ║",
+			"║eiusmod tempor incididunt ut labore et║",
+			"║dolore magna aliqua. Ut enim ad minim ║",
+			"║veniam, quis nostrud exercitation     ║",
+			"║ullamco laboris nisi ut aliquip ex ea ║",
+			"║commodo consequat. Duis aute irure    ║",
+			"║dolor in reprehenderit in voluptate   ║",
 			"╚══════════════════════════════════════╝",
 		}
 
@@ -70,21 +65,17 @@ func TestTextPanel(t *testing.T) {
 		require.NoError(t, err)
 	})
 
-	t.Run("Test scrollbar with padding, scrolled 4 down", func(t *testing.T) {
-		m := textpanelwithscrollbar.New()
+	t.Run("Test scroll 3 down", func(t *testing.T) {
+		m := textpanel.New()
 
 		m.Title = "mytitle"
 		m.TitleStyle = lipgloss.NewStyle().Bold(true)
-		m.PanelStyle = lipgloss.NewStyle().Border(lipgloss.RoundedBorder())
+		m.PanelStyle = lipgloss.NewStyle().Border(lipgloss.DoubleBorder())
 
 		m.SetSize(40, 10)
 		m.SetContent(loremIpsumDescription)
 
-		m.ScrollDown(4)
-
-		m.ScrollBar.ThumbSymbol = "☺"
-		m.ScrollBar.ThumbStyle = lipgloss.NewStyle().Padding(0, 3, 0, 0)
-		m.ScrollBar.TrackStyle = lipgloss.NewStyle().Padding(0, 3, 0, 0)
+		m.ScrollDown(3)
 
 		// Act
 		actualOutput := m.View()
@@ -94,16 +85,16 @@ func TestTextPanel(t *testing.T) {
 		actualOutputHeight := lipgloss.Height(actualOutput)
 
 		expectedOutput := []string{
-			"╭──mytitle────────────────────────────────╮",
-			"│minim veniam, quis nostrud           │   │",
-			"│exercitation ullamco laboris nisi ut │   │",
-			"│aliquip ex ea commodo consequat.     │   │",
-			"│Duis aute irure dolor in             │   │",
-			"│reprehenderit in voluptate velit     ☺   │",
-			"│esse cillum dolore eu fugiat nulla   │   │",
-			"│pariatur. Excepteur sint occaecat    │   │",
-			"│cupidatat non proident, sunt in      │   │",
-			"╰─────────────────────────────────────────╯",
+			"╔══mytitle═════════════════════════════╗",
+			"║dolore magna aliqua. Ut enim ad minim ║",
+			"║veniam, quis nostrud exercitation     ║",
+			"║ullamco laboris nisi ut aliquip ex ea ║",
+			"║commodo consequat. Duis aute irure    ║",
+			"║dolor in reprehenderit in voluptate   ║",
+			"║velit esse cillum dolore eu fugiat    ║",
+			"║nulla pariatur. Excepteur sint        ║",
+			"║occaecat cupidatat non proident, sunt ║",
+			"╚══════════════════════════════════════╝",
 		}
 
 		boxSymbol := "•"

@@ -1,15 +1,13 @@
-package textpanelwithscrollbar
+package textpanel
 
 import (
-	"strings"
-
 	tea "github.com/charmbracelet/bubbletea"
 
 	"github.com/charmbracelet/bubbles/viewport"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/end2endzone/go-tui-helper/internal/tui"
-	"github.com/end2endzone/go-tui-helper/internal/tui/components/titledborderedpanels"
-	"github.com/end2endzone/go-tui-helper/internal/tui/lipglossutil"
+	"github.com/end2endzone/go-tui-helper/tui"
+	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels"
+	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 )
 
 const borderWidth = 1
@@ -21,7 +19,6 @@ type Model struct {
 	Title      string
 	TitleStyle lipgloss.Style
 	PanelStyle lipgloss.Style
-	ScrollBar  lipglossutil.ScrollBarModel
 	viewport   viewport.Model
 	width      int
 	height     int
@@ -32,8 +29,7 @@ type Model struct {
 func New() Model {
 	// Initialize with zero size safely
 	return Model{
-		viewport:  viewport.New(0, 0),
-		ScrollBar: lipglossutil.NewScrollBarModel(),
+		viewport: viewport.New(0, 0),
 	}
 }
 
@@ -121,7 +117,7 @@ func (m *Model) SetPanelStyle(style lipgloss.Style) {
 }
 
 func (m *Model) GetMinimumSize() (width int, height int) {
-	width = 2*borderWidth + m.ScrollBar.Width()
+	width = 2 * borderWidth
 	height = 2 * borderWidth
 	return
 }
@@ -154,9 +150,6 @@ func (m *Model) GetMaximumContentSize() (width int, height int) {
 	width -= m.PanelStyle.GetPaddingRight()
 	height -= m.PanelStyle.GetPaddingTop()
 	height -= m.PanelStyle.GetPaddingBottom()
-
-	// Account the for scrollbar
-	width -= m.ScrollBar.Width()
 
 	return
 }
@@ -220,35 +213,6 @@ func (m *Model) View() string {
 		m.PanelStyle = m.PanelStyle.Border(lipgloss.RoundedBorder())
 	}
 
-	// Insert the scrollbar on the right side
-	var scrollbarView string
-	{
-		// Split by line to be able to manipulate lines individually
-		lines := strings.Split(viewportView, "\n")
-		vpHeight := len(lines) // number of line displayed
-		if vpHeight == 0 {
-			// If viewport content is empty, return immediately
-			return viewportView
-		}
-
-		// Determine scroll thumb position
-		scrollPercent := m.viewport.ScrollPercent()
-		thumbIndex := int(scrollPercent * float64(vpHeight-1))
-
-		//totalLinesCount := m.viewport.TotalLineCount()
-		//visibleLinesCount := m.viewport.VisibleLineCount()
-
-		// Fix thumbPos if we are at the top most or botto mmost viewport
-		if m.viewport.AtBottom() {
-			thumbIndex = vpHeight - 1
-		}
-		if m.viewport.AtTop() {
-			thumbIndex = 0
-		}
-
-		scrollbarView = m.ScrollBar.RenderLinesContent(lines, thumbIndex)
-	}
-
-	view := tui.RenderBorderWithTitle(m.PanelStyle, m.Title, m.TitleStyle, scrollbarView)
+	view := tui.RenderBorderWithTitle(m.PanelStyle, m.Title, m.TitleStyle, viewportView)
 	return view
 }
