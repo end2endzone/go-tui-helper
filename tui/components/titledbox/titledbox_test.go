@@ -1,4 +1,4 @@
-package titled_box_test
+package titledbox_test
 
 import (
 	"fmt"
@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/end2endzone/go-tui-helper/tui"
+	"github.com/end2endzone/go-tui-helper/tui/components/titledbox"
 	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 	"github.com/stretchr/testify/require"
 )
@@ -25,7 +25,7 @@ func TestRenderBorderWithTitle(t *testing.T) {
 		content := loremIpsumDescription
 
 		// Act
-		actualOutput := tui.RenderBorderWithTitle(boxStyle, title, titleStyle, content)
+		actualOutput := titledbox.RenderBorderWithTitle(boxStyle, title, titleStyle, content)
 		actualOutput = lipglossutil.StripStyles(actualOutput)
 
 		actualOutputWidth := lipgloss.Width(actualOutput)
@@ -82,7 +82,7 @@ func TestRenderBorderWithTitle(t *testing.T) {
 		content := loremIpsumDescription
 
 		// Act
-		actualOutput := tui.RenderBorderWithTitle(boxStyle, title, titleStyle, content)
+		actualOutput := titledbox.RenderBorderWithTitle(boxStyle, title, titleStyle, content)
 		actualOutput = lipglossutil.StripStyles(actualOutput)
 
 		expectedOutputFirstLine := "╭──  mytitle  ───────────────────────────╮"
@@ -169,7 +169,7 @@ func TestRenderBorderWithTitle(t *testing.T) {
 				Width(tc.width)
 
 			// Act
-			actualOutput := tui.RenderBorderWithTitle(boxStyle, title, titleStyle, content)
+			actualOutput := titledbox.RenderBorderWithTitle(boxStyle, title, titleStyle, content)
 			actualOutput = lipglossutil.StripStyles(actualOutput)
 
 			actualOutputFirstLine := strings.Split(actualOutput, "\n")[0]

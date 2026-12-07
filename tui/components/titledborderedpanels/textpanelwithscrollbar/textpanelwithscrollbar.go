@@ -7,8 +7,8 @@ import (
 
 	"github.com/charmbracelet/bubbles/viewport"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/end2endzone/go-tui-helper/tui"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels"
+	"github.com/end2endzone/go-tui-helper/tui/components/titledbox"
 	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 )
 
@@ -249,6 +249,6 @@ func (m *Model) View() string {
 		scrollbarView = m.ScrollBar.RenderLinesContent(lines, thumbIndex)
 	}
 
-	view := tui.RenderBorderWithTitle(m.PanelStyle, m.Title, m.TitleStyle, scrollbarView)
+	view := titledbox.RenderBorderWithTitle(m.PanelStyle, m.Title, m.TitleStyle, scrollbarView)
 	return view
 }

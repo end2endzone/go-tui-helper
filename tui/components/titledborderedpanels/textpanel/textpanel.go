@@ -5,8 +5,8 @@ import (
 
 	"github.com/charmbracelet/bubbles/viewport"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/end2endzone/go-tui-helper/tui"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels"
+	"github.com/end2endzone/go-tui-helper/tui/components/titledbox"
 	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 )
 
@@ -213,6 +213,6 @@ func (m *Model) View() string {
 		m.PanelStyle = m.PanelStyle.Border(lipgloss.RoundedBorder())
 	}
 
-	view := tui.RenderBorderWithTitle(m.PanelStyle, m.Title, m.TitleStyle, viewportView)
+	view := titledbox.RenderBorderWithTitle(m.PanelStyle, m.Title, m.TitleStyle, viewportView)
 	return view
 }

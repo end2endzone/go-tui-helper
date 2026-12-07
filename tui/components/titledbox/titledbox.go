@@ -1,4 +1,4 @@
-package titled_box
+package titledbox
 
 import (
 	"strings"
