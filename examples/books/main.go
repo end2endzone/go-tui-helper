@@ -1,3 +1,7 @@
+// Example books splits the terminal into a books listing on the left, a viewport of the selected book's description on the right,
+// and a book filter panel at the lower left.
+// Resize the terminal to see the cells adapt. Press q to quit.
+// Press tab/shift+tab to change the focused panel, arrow keys to scroll it and q to quit.
 package main
 
 import (

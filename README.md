@@ -12,7 +12,7 @@ Then import the packages you need, for example:
 
 ```go
 import (
-	"github.com/end2endzone/go-tui-helper/tui / components / titledborderedpanels/textpanel"
+	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanel"
 	"github.com/end2endzone/go-tui-helper/tui/layout"
 	"github.com/end2endzone/go-tui-helper/tui/navigation"
 )
@@ -20,17 +20,25 @@ import (
 
 # Packages
 
-| Package | Description |
-|---|---|
-| `tui` | Rendering of titled bordered boxes. |
-| `tui / components / titledborderedpanels` | Base types and themes for titled bordered panels. |
-| `tui / components / titledborderedpanels / textpanel` | A titled bordered panel that displays scrollable text. |
-| `tui / components / titledborderedpanels / textpanelwithscrollbar` | Same as `textpanel` with a vertical scrollbar. |
-| `tui / layout` | A layout manager that splits the terminal into resizable cells. |
-| `tui/lipglossutil` | Utility functions around lipgloss styles, boxes, viewports and scrollbars. |
-| `tui / navigation` | Focus navigation between UI components. |
+| Package | Description | Example |
+|---|---|---|
+| `tui/colors` | Constants for the 16 ANSI colors. | [colors](examples/colors/main.go) |
+| `tui/theme` | Focused and unfocused panel styles. | [theme](examples/theme/main.go) |
+| `tui/components/titledbox` | Renders a bordered box with a title embedded in its top border. | [titledbox](examples/titledbox/main.go) |
+| `tui/components/titledborderedpanels` | The `TitledBorderedPanel` interface implemented by all panels. | [navigation](examples/navigation/main.go) |
+| `tui/components/titledborderedpanels/textpanel` | A titled bordered panel that displays scrollable text. | [textpanel](examples/textpanel/main.go) |
+| `tui/components/titledborderedpanels/textpanelwithscrollbar` | Same as `textpanel` with a vertical scrollbar. | [textpanelwithscrollbar](examples/textpanelwithscrollbar/main.go) |
+| `tui/layout` | A layout manager that splits the terminal into resizable cells. | [layout](examples/layout/main.go) |
 
 # Examples
+
+Each package has a short example. Run one from the root of the repository, for example:
+
+```
+go run ./examples/layout
+```
+
+Some example prints their output and exit. Other are interactive. Press `q` to quit them.
 
 ## Books
 
