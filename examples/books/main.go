@@ -377,7 +377,10 @@ func (m *model) onFilterChanged() {
 			m.table.SetCursor(index)
 
 			// Fix a specific bug:
-			truncatedTitle := lipglossutil.TruncatValueAsPerTableColumn(previousBookPtr.Title, m.table, 0)
+			truncatedTitle, err := lipglossutil.TruncatValueAsPerTableColumn(previousBookPtr.Title, m.table, 0)
+			if err != nil {
+				panic(err)
+			}
 			content := m.table.View()
 			if !strings.Contains(content, truncatedTitle) {
 				// This is a bug where even if we forced the SetCursor() to properly select our value,

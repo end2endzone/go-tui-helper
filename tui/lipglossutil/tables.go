@@ -34,13 +34,13 @@ func ShrinkTableLastColumn(t *table.Model) {
 	t.SetColumns(columns)
 }
 
-func TruncatValueAsPerTableColumn(value string, table table.Model, columnIdx int) string {
+func TruncatValueAsPerTableColumn(value string, table table.Model, columnIdx int) (string, error) {
 	columns := table.Columns()
 
 	// Assert columnIdx out of range
 	if columnIdx < 0 || columnIdx >= len(columns) {
 		err := fmt.Errorf("invalid column index %d on a table with %d columns", columnIdx, len(columns))
-		panic(err)
+		return "", err
 	}
 
 	column := columns[columnIdx]
@@ -57,5 +57,5 @@ func TruncatValueAsPerTableColumn(value string, table table.Model, columnIdx int
 		}
 	}
 
-	return substring
+	return substring, nil
 }
