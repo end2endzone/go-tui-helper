@@ -34,7 +34,7 @@ func ShrinkTableLastColumn(t *table.Model) {
 	t.SetColumns(columns)
 }
 
-func TruncatValueAsPerTableColumn(value string, table table.Model, columnIdx int) (string, error) {
+func TruncateValueAsPerTableColumn(value string, table table.Model, columnIdx int) (string, error) {
 	columns := table.Columns()
 
 	// Assert columnIdx out of range

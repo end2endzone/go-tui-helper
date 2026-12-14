@@ -377,7 +377,7 @@ func (m *model) onFilterChanged() {
 			m.table.SetCursor(index)
 
 			// Fix a specific bug:
-			truncatedTitle, err := lipglossutil.TruncatValueAsPerTableColumn(previousBookPtr.Title, m.table, 0)
+			truncatedTitle, err := lipglossutil.TruncateValueAsPerTableColumn(previousBookPtr.Title, m.table, 0)
 			if err != nil {
 				panic(err)
 			}
