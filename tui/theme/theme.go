@@ -7,9 +7,9 @@ import (
 )
 
 type PanelStyles struct {
-	TitleStyle       lipgloss.Style
-	BorderStyle      lipgloss.Style
-	BooksTableStyles table.Styles
+	TitleStyle  lipgloss.Style
+	BorderStyle lipgloss.Style
+	TableStyles table.Styles
 }
 
 type Theme struct {
@@ -20,14 +20,14 @@ type Theme struct {
 func NewTheme() Theme {
 	theme := Theme{
 		FocusedPanel: PanelStyles{
-			BorderStyle:      lipgloss.NewStyle().Padding(0, 1).Border(lipgloss.RoundedBorder()).BorderForeground(lipgloss.Color("63")),
-			TitleStyle:       lipgloss.NewStyle().Padding(0, 1).Background(lipgloss.Color("63")).Bold(true),
-			BooksTableStyles: table.DefaultStyles(),
+			BorderStyle: lipgloss.NewStyle().Padding(0, 1).Border(lipgloss.RoundedBorder()).BorderForeground(lipgloss.Color("63")),
+			TitleStyle:  lipgloss.NewStyle().Padding(0, 1).Background(lipgloss.Color("63")).Bold(true),
+			TableStyles: table.DefaultStyles(),
 		},
 		UnfocusedPanel: PanelStyles{
-			BorderStyle:      lipgloss.NewStyle().Padding(0, 1).Border(lipgloss.RoundedBorder()).BorderForeground(lipgloss.Color("240")),
-			TitleStyle:       lipgloss.NewStyle().Padding(0, 1).Foreground(lipgloss.Color("205")),
-			BooksTableStyles: table.DefaultStyles(),
+			BorderStyle: lipgloss.NewStyle().Padding(0, 1).Border(lipgloss.RoundedBorder()).BorderForeground(lipgloss.Color("240")),
+			TitleStyle:  lipgloss.NewStyle().Padding(0, 1).Foreground(lipgloss.Color("205")),
+			TableStyles: table.DefaultStyles(),
 		},
 	}
 
@@ -43,13 +43,13 @@ func NewTheme() Theme {
 			Foreground(theme.FocusedPanel.TitleStyle.GetForeground()). // use same colors as the border
 			Background(theme.FocusedPanel.TitleStyle.GetBackground()). // use same colors as the border
 			Bold(true)
-		theme.FocusedPanel.BooksTableStyles = tmp
+		theme.FocusedPanel.TableStyles = tmp
 	}
 
 	// Set table.Styles for unfocused tables
 	// Basicaly, remove background colors when unselected.
-	theme.UnfocusedPanel.BooksTableStyles.Header = theme.FocusedPanel.BooksTableStyles.Header
-	theme.UnfocusedPanel.BooksTableStyles.Selected = theme.FocusedPanel.BooksTableStyles.Selected.
+	theme.UnfocusedPanel.TableStyles.Header = theme.FocusedPanel.TableStyles.Header
+	theme.UnfocusedPanel.TableStyles.Selected = theme.FocusedPanel.TableStyles.Selected.
 		Foreground(colors.BrightBlue).
 		UnsetBackground()
 

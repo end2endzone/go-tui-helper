@@ -593,9 +593,9 @@ func (m model) View() string {
 
 	// Update the books table styles based on focused panel
 	if &m.panels.books == focusedPanel {
-		m.table.SetStyles(m.theme.FocusedPanel.BooksTableStyles)
+		m.table.SetStyles(m.theme.FocusedPanel.TableStyles)
 	} else {
-		m.table.SetStyles(m.theme.UnfocusedPanel.BooksTableStyles)
+		m.table.SetStyles(m.theme.UnfocusedPanel.TableStyles)
 	}
 
 	positionIndicatorText := fmt.Sprintf("[%d/%d]", m.table.Cursor()+1, len(m.table.Rows()))
