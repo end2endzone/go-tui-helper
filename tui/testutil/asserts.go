@@ -1,24 +1,30 @@
-package lipglossutil
+package testutil
 
 import (
 	"fmt"
 	"strings"
+
+	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 )
 
+// AssertViewOutputString compares a rendered output with the expected multi-line text.
+// See also AssertViewOutputLines.
 func AssertViewOutputString(expected string, actual string) error {
 	lines := strings.Split(expected, "\n")
 	err := AssertViewOutputLines(lines, actual)
 	return err
 }
 
+// AssertViewOutputLines compares a rendered output with the expected multi-line text.
+// Returns nil if they are equals. Returns an error describing the first difference otherwise.
 func AssertViewOutputLines(expectedLines []string, actual string) error {
 	actualLines := strings.Split(actual, "\n")
 
-	expectedWidth := GetLipglossWidthFromLines(expectedLines)
-	actualWidth := GetLipglossWidthFromLines(actualLines)
+	expectedWidth := lipglossutil.GetLipglossWidthFromLines(expectedLines)
+	actualWidth := lipglossutil.GetLipglossWidthFromLines(actualLines)
 
-	expectedHeight := GetLipglossHeightFromLines(expectedLines)
-	actualHeight := GetLipglossHeightFromLines(actualLines)
+	expectedHeight := lipglossutil.GetLipglossHeightFromLines(expectedLines)
+	actualHeight := lipglossutil.GetLipglossHeightFromLines(actualLines)
 
 	if expectedWidth != actualWidth {
 		return fmt.Errorf("expectedWidth != actualWidth, expecting %d, got %d", expectedWidth, actualWidth)
