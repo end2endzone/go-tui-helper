@@ -11,13 +11,7 @@ import (
 // IsViewportBordered reports whether the viewport's style has a border on at least one side.
 // Returns true if the viewport's style has at least one bordered side.
 func IsViewportBordered(vp *viewport.Model) bool {
-	if vp.Style.GetBorderTop() ||
-		vp.Style.GetBorderBottom() ||
-		vp.Style.GetBorderLeft() ||
-		vp.Style.GetBorderRight() {
-		return true
-	}
-	return false
+	return IsStyleBordered(&vp.Style)
 }
 
 // ViewportViewWithVerticalScrollBar sets content in the viewport and renders it with a vertical scrollbar on the right side.

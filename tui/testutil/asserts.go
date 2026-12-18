@@ -20,11 +20,11 @@ func AssertViewOutputString(expected string, actual string) error {
 func AssertViewOutputLines(expectedLines []string, actual string) error {
 	actualLines := strings.Split(actual, "\n")
 
-	expectedWidth := lipglossutil.GetLipglossWidthFromLines(expectedLines)
-	actualWidth := lipglossutil.GetLipglossWidthFromLines(actualLines)
+	expectedWidth := lipglossutil.GetRenderedLinesMaximumWidth(expectedLines)
+	actualWidth := lipglossutil.GetRenderedLinesMaximumWidth(actualLines)
 
-	expectedHeight := lipglossutil.GetLipglossHeightFromLines(expectedLines)
-	actualHeight := lipglossutil.GetLipglossHeightFromLines(actualLines)
+	expectedHeight := lipglossutil.GetRenderedTextHeight(expectedLines)
+	actualHeight := lipglossutil.GetRenderedTextHeight(actualLines)
 
 	if expectedWidth != actualWidth {
 		return fmt.Errorf("expectedWidth != actualWidth, expecting %d, got %d", expectedWidth, actualWidth)

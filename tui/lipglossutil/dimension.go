@@ -6,9 +6,9 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
-// GetLipglossWidthFromLines returns the width of the widest line.
+// GetRenderedLinesMaximumWidth returns the width of the widest line.
 // ANSI escape sequences are not counted. It returns 0 for an empty slice.
-func GetLipglossWidthFromLines(lines []string) int {
+func GetRenderedLinesMaximumWidth(lines []string) int {
 	width := 0
 	for i := range lines {
 		w := lipgloss.Width(lines[i])
@@ -19,8 +19,8 @@ func GetLipglossWidthFromLines(lines []string) int {
 	return width
 }
 
-// GetLipglossHeightFromLines returns the number of lines.
-func GetLipglossHeightFromLines(lines []string) int {
+// GetRenderedTextHeight returns the number of lines.
+func GetRenderedTextHeight(lines []string) int {
 	height := len(lines)
 	return height
 }
@@ -29,7 +29,7 @@ func GetLipglossHeightFromLines(lines []string) int {
 // ANSI escape sequences are not counted.
 func GetRenderedTextMaximumWidth(text string) int {
 	lines := strings.Split(text, "\n")
-	return GetLipglossWidthFromLines(lines)
+	return GetRenderedLinesMaximumWidth(lines)
 }
 
 // GetLongestLineInMultilineText returns the longest line of a multi-line text and its length in runes.
