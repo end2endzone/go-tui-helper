@@ -5,6 +5,8 @@ import (
 	"strings"
 )
 
+// SetRenderedTextLineValue replaces the line at index linenumber of a multi-line text.
+// It returns an error if text has fewer lines, or linenumber is out of range.
 func SetRenderedTextLineValue(text *string, linenumber int, value string) error {
 	lines := strings.Split(*text, "\n")
 
