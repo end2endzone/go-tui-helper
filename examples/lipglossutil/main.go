@@ -20,10 +20,6 @@ func main() {
 	// GetRenderedTextMaximumWidth returns the width of the widest line, ignoring styles.
 	fmt.Println("GetRenderedTextMaximumWidth:", lipglossutil.GetRenderedTextMaximumWidth(rendered))
 
-	// BoxOutputString surrounds a block of text with a symbol. Useful to see trailing spaces in tests.
-	fmt.Println("BoxOutputString:")
-	fmt.Println(lipglossutil.BoxOutputString("ab \nc  ", "#"))
-
 	// IsStyleBordered tells if a style has at least one border.
 	bordered := lipgloss.NewStyle().Border(lipgloss.RoundedBorder())
 	fmt.Println("IsStyleBordered:", lipglossutil.IsStyleBordered(&bordered))
