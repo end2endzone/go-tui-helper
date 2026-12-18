@@ -13,6 +13,7 @@ func StripStyles(renderedView string) string {
 	return string(ansi.Strip(renderedView))
 }
 
+// IsStyleBordered reports whether the style has a border on at least one side.
 func IsStyleBordered(s *lipgloss.Style) bool {
 	if s.GetBorderTop() ||
 		s.GetBorderBottom() ||

@@ -8,6 +8,8 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
+// IsViewportBordered reports whether the viewport's style has a border on at least one side.
+// Returns true if the viewport's style has at least one bordered side.
 func IsViewportBordered(vp *viewport.Model) bool {
 	if vp.Style.GetBorderTop() ||
 		vp.Style.GetBorderBottom() ||
@@ -18,6 +20,10 @@ func IsViewportBordered(vp *viewport.Model) bool {
 	return false
 }
 
+// ViewportViewWithVerticalScrollBar sets content in the viewport and renders it with a vertical scrollbar on the right side.
+// The content is wrapped to leave room for the scrollbar, so the output keeps the viewport's width.
+// A bordered viewport keeps its border around the content and scrollbar.
+// It returns an empty string if the viewport has no width or height.
 func ViewportViewWithVerticalScrollBar(vp *viewport.Model, content string) string {
 	if vp.Width == 0 || vp.Height == 0 {
 		return ""

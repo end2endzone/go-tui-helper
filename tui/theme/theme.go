@@ -6,17 +6,20 @@ import (
 	"github.com/end2endzone/go-tui-helper/tui/colors"
 )
 
+// PanelStyles groups the styles of a panel's title, border and table.
 type PanelStyles struct {
 	TitleStyle  lipgloss.Style
 	BorderStyle lipgloss.Style
 	TableStyles table.Styles
 }
 
+// Theme holds the panel styles to use when a panel is focused or unfocused.
 type Theme struct {
 	FocusedPanel   PanelStyles
 	UnfocusedPanel PanelStyles
 }
 
+// NewTheme returns the default theme.
 func NewTheme() Theme {
 	theme := Theme{
 		FocusedPanel: PanelStyles{

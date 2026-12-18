@@ -6,6 +6,7 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/end2endzone/go-tui-helper/tui/components/titledborderedpanels/textpanel"
 	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
+	"github.com/end2endzone/go-tui-helper/tui/testutil"
 	"github.com/stretchr/testify/require"
 )
 
@@ -43,8 +44,8 @@ func TestTextPanel(t *testing.T) {
 		}
 
 		boxSymbol := "•"
-		actualOutputBoxed := lipglossutil.BoxOutputString(actualOutput, boxSymbol)
-		expectedOutputBoxed := lipglossutil.BoxOutputSlices(expectedOutput, boxSymbol)
+		actualOutputBoxed := testutil.BoxOutputString(actualOutput, boxSymbol)
+		expectedOutputBoxed := testutil.BoxOutputSlices(expectedOutput, boxSymbol)
 		t.Logf("\nExpected test output:\n%s\n\nActual test output:\n%s", expectedOutputBoxed, actualOutputBoxed)
 
 		// Expected width/height should be 2 characters wider than the style's width/height.
@@ -61,7 +62,7 @@ func TestTextPanel(t *testing.T) {
 		require.Equal(t, expectedHeight, expectedHeight, actualOutputHeight)
 
 		// Assert rendered output
-		err := lipglossutil.AssertViewOutputLines(expectedOutput, actualOutput)
+		err := testutil.AssertViewOutputLines(expectedOutput, actualOutput)
 		require.NoError(t, err)
 	})
 
@@ -98,8 +99,8 @@ func TestTextPanel(t *testing.T) {
 		}
 
 		boxSymbol := "•"
-		actualOutputBoxed := lipglossutil.BoxOutputString(actualOutput, boxSymbol)
-		expectedOutputBoxed := lipglossutil.BoxOutputSlices(expectedOutput, boxSymbol)
+		actualOutputBoxed := testutil.BoxOutputString(actualOutput, boxSymbol)
+		expectedOutputBoxed := testutil.BoxOutputSlices(expectedOutput, boxSymbol)
 		t.Logf("\nExpected test output:\n%s\n\nActual test output:\n%s", expectedOutputBoxed, actualOutputBoxed)
 
 		// Expected width/height should be 2 characters wider than the style's width/height.
@@ -116,7 +117,7 @@ func TestTextPanel(t *testing.T) {
 		require.Equal(t, expectedHeight, expectedHeight, actualOutputHeight)
 
 		// Assert rendered output
-		err := lipglossutil.AssertViewOutputLines(expectedOutput, actualOutput)
+		err := testutil.AssertViewOutputLines(expectedOutput, actualOutput)
 		require.NoError(t, err)
 	})
 }

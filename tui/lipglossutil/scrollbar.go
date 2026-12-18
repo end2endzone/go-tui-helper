@@ -7,9 +7,14 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
+// ThumbSymbol is the default symbol showing the scroll position on a scrollbar.
 var ThumbSymbol = "█"
+
+// TrackSymbol is the default symbol for the rest of a scrollbar.
 var TrackSymbol = "│"
 
+// ScrollBarModel renders a vertical scrollbar on the right of some lines.
+// Create one with NewScrollBarModel.
 type ScrollBarModel struct {
 	ThumbSymbol string
 	TrackSymbol string
@@ -17,6 +22,7 @@ type ScrollBarModel struct {
 	TrackStyle  lipgloss.Style
 }
 
+// NewScrollBarModel returns a scrollbar with the default symbols and gray styles.
 func NewScrollBarModel() ScrollBarModel {
 	// Initialize with zero size safely
 	return ScrollBarModel{
@@ -27,6 +33,7 @@ func NewScrollBarModel() ScrollBarModel {
 	}
 }
 
+// Width returns the number of cells the scrollbar adds to each line: a space and the widest symbol.
 func (m *ScrollBarModel) Width() int {
 	renderedThumbSymbol := m.ThumbStyle.Render(m.ThumbSymbol)
 	renderedTrackSymbol := m.TrackStyle.Render(m.TrackSymbol)
@@ -38,6 +45,8 @@ func (m *ScrollBarModel) Width() int {
 	return scrollBarWidth
 }
 
+// RenderLinesContent appends a space and a scrollbar symbol to each line and joins them with newlines.
+// The line at thumbIndex gets the thumb symbol, the others get the track symbol.
 func (m *ScrollBarModel) RenderLinesContent(lines []string, thumbIndex int) string {
 	renderedThumbSymbol := m.ThumbStyle.Render(m.ThumbSymbol)
 	renderedTrackSymbol := m.TrackStyle.Render(m.TrackSymbol)

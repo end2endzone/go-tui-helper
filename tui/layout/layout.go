@@ -27,6 +27,7 @@ type Node struct {
 	Children  []*Node
 }
 
+// IsLeaf reports whether the node has no children.
 func (n *Node) IsLeaf() bool {
 	if len(n.Children) == 0 {
 		return true
@@ -123,6 +124,7 @@ func (r *Rect) Shrink(n ...int) {
 	r.H = h
 }
 
+// Reset resets all fields of the Rect to 0.
 func (r *Rect) Reset() {
 	r.X = 0
 	r.Y = 0
@@ -142,10 +144,12 @@ func Col(size Policy, children ...*Node) *Node {
 	return &Node{Policy: size, NodeType: ColumnNode, Children: children}
 }
 
+// RowWithName is like Row but also names the container so it can be looked up with Find.
 func RowWithName(name string, size Policy, children ...*Node) *Node {
 	return &Node{Name: name, Policy: size, NodeType: RowNode, Children: children}
 }
 
+// ColWithName is like Col but also names the container so it can be looked up with Find.
 func ColWithName(name string, size Policy, children ...*Node) *Node {
 	return &Node{Name: name, Policy: size, NodeType: ColumnNode, Children: children}
 }

@@ -7,6 +7,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
+	"github.com/end2endzone/go-tui-helper/tui/testutil"
 	"github.com/stretchr/testify/require"
 )
 
@@ -69,11 +70,11 @@ func TestViewportBehavior(t *testing.T) {
 	}
 
 	boxSymbol := "•"
-	actualOutputBoxed := lipglossutil.BoxOutputString(actualOutput, boxSymbol)
-	expectedOutputBoxed := lipglossutil.BoxOutputSlices(expectedOutput, boxSymbol)
+	actualOutputBoxed := testutil.BoxOutputString(actualOutput, boxSymbol)
+	expectedOutputBoxed := testutil.BoxOutputSlices(expectedOutput, boxSymbol)
 	t.Logf("\nExpected test output:\n%s\n\nActual test output:\n%s", expectedOutputBoxed, actualOutputBoxed)
 
-	err := lipglossutil.AssertViewOutputLines(expectedOutput, actualOutput)
+	err := testutil.AssertViewOutputLines(expectedOutput, actualOutput)
 	require.NoError(t, err)
 }
 
@@ -117,14 +118,14 @@ func TestViewportViewWithVerticalScrollBar(t *testing.T) {
 		}
 
 		boxSymbol := "•"
-		actualOutputBoxed := lipglossutil.BoxOutputString(actualOutput, boxSymbol)
-		expectedOutputBoxed := lipglossutil.BoxOutputSlices(expectedOutput, boxSymbol)
+		actualOutputBoxed := testutil.BoxOutputString(actualOutput, boxSymbol)
+		expectedOutputBoxed := testutil.BoxOutputSlices(expectedOutput, boxSymbol)
 		t.Logf("\nExpected test output:\n%s\n\nActual test output:\n%s", expectedOutputBoxed, actualOutputBoxed)
 
 		// Assert width of View() output matches the viewport's size
 		require.Equal(t, vp.Width, lipgloss.Width(actualOutput))
 
-		err := lipglossutil.AssertViewOutputLines(expectedOutput, actualOutput)
+		err := testutil.AssertViewOutputLines(expectedOutput, actualOutput)
 		require.NoError(t, err)
 	})
 
@@ -157,14 +158,14 @@ func TestViewportViewWithVerticalScrollBar(t *testing.T) {
 		}
 
 		boxSymbol := "•"
-		actualOutputBoxed := lipglossutil.BoxOutputString(actualOutput, boxSymbol)
-		expectedOutputBoxed := lipglossutil.BoxOutputSlices(expectedOutput, boxSymbol)
+		actualOutputBoxed := testutil.BoxOutputString(actualOutput, boxSymbol)
+		expectedOutputBoxed := testutil.BoxOutputSlices(expectedOutput, boxSymbol)
 		t.Logf("\nExpected test output:\n%s\n\nActual test output:\n%s", expectedOutputBoxed, actualOutputBoxed)
 
 		// Assert width of View() output matches the viewport's size
 		require.Equal(t, vp.Width, lipgloss.Width(actualOutput))
 
-		err := lipglossutil.AssertViewOutputLines(expectedOutput, actualOutput)
+		err := testutil.AssertViewOutputLines(expectedOutput, actualOutput)
 		require.NoError(t, err)
 	})
 
@@ -197,14 +198,14 @@ func TestViewportViewWithVerticalScrollBar(t *testing.T) {
 		}
 
 		boxSymbol := "•"
-		actualOutputBoxed := lipglossutil.BoxOutputString(actualOutput, boxSymbol)
-		expectedOutputBoxed := lipglossutil.BoxOutputSlices(expectedOutput, boxSymbol)
+		actualOutputBoxed := testutil.BoxOutputString(actualOutput, boxSymbol)
+		expectedOutputBoxed := testutil.BoxOutputSlices(expectedOutput, boxSymbol)
 		t.Logf("\nExpected test output:\n%s\n\nActual test output:\n%s", expectedOutputBoxed, actualOutputBoxed)
 
 		// Assert width of View() output matches the viewport's size
 		require.Equal(t, vp.Width, lipgloss.Width(actualOutput))
 
-		err := lipglossutil.AssertViewOutputLines(expectedOutput, actualOutput)
+		err := testutil.AssertViewOutputLines(expectedOutput, actualOutput)
 		require.NoError(t, err)
 	})
 
@@ -241,14 +242,14 @@ func TestViewportViewWithVerticalScrollBar(t *testing.T) {
 		}
 
 		boxSymbol := "•"
-		actualOutputBoxed := lipglossutil.BoxOutputString(actualOutput, boxSymbol)
-		expectedOutputBoxed := lipglossutil.BoxOutputSlices(expectedOutput, boxSymbol)
+		actualOutputBoxed := testutil.BoxOutputString(actualOutput, boxSymbol)
+		expectedOutputBoxed := testutil.BoxOutputSlices(expectedOutput, boxSymbol)
 		t.Logf("\nExpected test output:\n%s\n\nActual test output:\n%s", expectedOutputBoxed, actualOutputBoxed)
 
 		// Assert width of View() output matches the viewport's size
 		require.Equal(t, vp.Width, lipgloss.Width(actualOutput))
 
-		err := lipglossutil.AssertViewOutputLines(expectedOutput, actualOutput)
+		err := testutil.AssertViewOutputLines(expectedOutput, actualOutput)
 		require.NoError(t, err)
 	})
 

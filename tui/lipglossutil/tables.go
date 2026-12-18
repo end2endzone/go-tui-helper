@@ -6,6 +6,8 @@ import (
 	"github.com/charmbracelet/bubbles/table"
 )
 
+// GetTableColumnsWidth returns the total width of the table's columns.
+// Note: each column is padded by 1 space character on each side of each column.
 func GetTableColumnsWidth(t *table.Model) int {
 	width := 0
 	columns := t.Columns()
@@ -34,6 +36,8 @@ func ShrinkTableLastColumn(t *table.Model) {
 	t.SetColumns(columns)
 }
 
+// TruncateValueAsPerTableColumn shortens values to fit in the column at columnIdx.
+// A truncated value ends with "…". It returns an error if columnIdx is out of range.
 func TruncateValueAsPerTableColumn(value string, table table.Model, columnIdx int) (string, error) {
 	columns := table.Columns()
 

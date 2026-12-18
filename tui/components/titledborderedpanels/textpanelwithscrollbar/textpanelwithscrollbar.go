@@ -17,6 +17,8 @@ const borderWidth = 1
 // Force Model to always implements interface titledborderedpanels.TitledBorderedPanel
 var _ titledborderedpanels.TitledBorderedPanel = (*Model)(nil)
 
+// Model is a titled bordered panel that displays scrollable text with a vertical scrollbar.
+// Change ScrollBar to customize the scrollbar's symbols and styles.
 type Model struct {
 	Title      string
 	TitleStyle lipgloss.Style
@@ -29,6 +31,8 @@ type Model struct {
 	content    string // raw content
 }
 
+// New returns an empty panel with the default scrollbar.
+// Call SetSize before rendering it.
 func New() Model {
 	// Initialize with zero size safely
 	return Model{
@@ -80,13 +84,14 @@ func (m *Model) ScrollRight(n int) {
 	m.viewport.ScrollRight(n)
 }
 
-// ScrollUp moves the view down by the given number of lines. Returns the new
-// lines to show.
+// ScrollUp moves the view up by the given number of lines.
+// Returns the new lines to show.
 func (m *Model) ScrollUp(n int) (lines []string) {
 	return m.viewport.ScrollUp(n)
 }
 
 // ScrollDown moves the view down by the given number of lines.
+// Returns the new lines to show.
 func (m *Model) ScrollDown(n int) (lines []string) {
 	return m.viewport.ScrollDown(n)
 }
@@ -105,14 +110,18 @@ func (m *Model) PageDown() []string {
 // Other
 /////////////////////////////////////
 
+// SetTitle sets the title displayed in the top border of the panel.
 func (m *Model) SetTitle(title string) {
 	m.Title = title
 }
 
+// SetTitleStyle sets the style used to render the title.
 func (m *Model) SetTitleStyle(style lipgloss.Style) {
 	m.TitleStyle = style
 }
 
+// SetPanelStyle sets the style of the panel's border and padding.
+// A rounded border is added at render time if the style has no border.
 func (m *Model) SetPanelStyle(style lipgloss.Style) {
 	m.PanelStyle = style
 
@@ -120,12 +129,16 @@ func (m *Model) SetPanelStyle(style lipgloss.Style) {
 	m.UpdateViewport()
 }
 
+// GetMinimumSize returns the smallest size of the panel: the size of its borders and scrollbar.
 func (m *Model) GetMinimumSize() (width int, height int) {
 	width = 2*borderWidth + m.ScrollBar.Width()
 	height = 2 * borderWidth
 	return
 }
 
+// GetMaximumContentSize returns the maximum size available for the content.
+// It matches the panel's size minus its borders and padding.
+// It returns 0, 0 until SetSize is called.
 func (m *Model) GetMaximumContentSize() (width int, height int) {
 	if m.width == 0 || m.height == 0 {
 		return 0, 0
@@ -205,6 +218,7 @@ func (m *Model) Init() tea.Cmd {
 	return nil
 }
 
+// Update forwards key and mouse messages to the internal viewport to scroll the content.
 func (m *Model) Update(msg tea.Msg) (titledborderedpanels.TitledBorderedPanel, tea.Cmd) {
 	var cmd tea.Cmd
 	// Forward keys/mouse messages to the viewport
@@ -212,6 +226,7 @@ func (m *Model) Update(msg tea.Msg) (titledborderedpanels.TitledBorderedPanel, t
 	return m, cmd
 }
 
+// View renders the panel with its title, border and visible content.
 func (m *Model) View() string {
 	viewportView := m.viewport.View()
 

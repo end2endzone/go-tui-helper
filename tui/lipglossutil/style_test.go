@@ -7,6 +7,7 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
+	"github.com/end2endzone/go-tui-helper/tui/testutil"
 	"github.com/stretchr/testify/require"
 )
 
@@ -49,14 +50,14 @@ func runStyleTest(t *testing.T, tc testCase) {
 		output = lipglossutil.StripStyles(output)
 
 		boxSymbol := "•"
-		boxExpected := lipglossutil.BoxOutputSlices(tc.output, boxSymbol)
-		boxActual := lipglossutil.BoxOutputString(output, boxSymbol)
+		boxExpected := testutil.BoxOutputSlices(tc.output, boxSymbol)
+		boxActual := testutil.BoxOutputString(output, boxSymbol)
 		t.Logf("\nExpected test output:\n%s\n\nActual test output:\n%s", boxExpected, boxActual)
 
 		lines := strings.Split(output, "\n")
 
 		// Set expected width/height values from the expected output
-		expectedOutputWidth := lipglossutil.GetExpectedOutputBlockWidth(tc.output)
+		expectedOutputWidth := testutil.GetExpectedOutputBlockWidth(tc.output)
 
 		// Validate expected width/height values from the expected output
 		require.Equal(t, tc.expectedHeight, len(tc.output), fmt.Sprintf("expected height %d does not match the expected output height %d", tc.expectedHeight, len(tc.output)))
