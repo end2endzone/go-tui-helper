@@ -5,10 +5,9 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
-	"strings"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/charmbracelet/x/ansi"
+	"github.com/end2endzone/go-tui-helper/tui/lipglossutil"
 )
 
 // DumpStringToFile writes a debug string to the given file path.
@@ -70,27 +69,9 @@ func RenderAllColors() string {
 	return out
 }
 
-func GetLongestLineInText(text string) (int, string) {
-	lines := strings.Split(text, "\n")
-	lenght := -1
-	line := ""
-	for _, tmp := range lines {
-		if len([]rune(tmp)) > lenght {
-			lenght = len([]rune(tmp))
-			line = tmp
-		}
-	}
-	return lenght, line
-}
-
-// StripStyles removes all ANSI escape sequences from a rendered string
-func StripStyles(renderedView string) string {
-	return string(ansi.Strip(renderedView))
-}
-
 // DumpRenderingWithoutStylesToFile remove styles and writes a debug string to the given file path.
 func DumpRenderingWithoutStylesToFile(filename string, data string) {
-	noStyles := StripStyles(data)
+	noStyles := lipglossutil.StripStyles(data)
 
 	// 0644 is the file permission mode (read/write for owner, read-only for others)
 	err := os.WriteFile(filename, []byte(noStyles), 0644)

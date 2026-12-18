@@ -34,3 +34,4 @@ go.work.sum
 desktop.ini
 
 debug/*
+test-report.xml
