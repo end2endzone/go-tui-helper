@@ -25,9 +25,6 @@ if (-not [string]::IsNullOrEmpty($env:GOARCH)) {
 # Ensures your binary does not depend on host operating system C libraries, making the binary completely portable.
 $env:CGO_ENABLED = "0"
 
-# Read current version
-$Version = Get-Content -Path "VERSION" -Raw
-
 Write-Host ""
 
 Write-Host "Generating..."
